@@ -6,4 +6,13 @@ from app.state.race_state import race_state
 
 app = FastAPI()
 
-@app.get()
+@app.on_event("startup")
+def startup():
+    thread = threading.Thread(target=start_poller, daemon = True)
+    thread.start()
+
+@app.get("/live")
+def live():
+    return race_state.get()
+
+    
